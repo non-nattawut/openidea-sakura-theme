@@ -1,0 +1,63 @@
+name: Plugin Check & Release
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download openidea-plugin CLI
+        run: |
+          curl -fsSL -o openidea-plugin.gz \
+            https://github.com/l0ng-ai/openidea/releases/latest/download/openidea-plugin-linux-x86_64.gz
+          gunzip -f openidea-plugin.gz
+          chmod +x openidea-plugin
+
+      - name: Validate plugin package
+        run: ./openidea-plugin check .
+
+  release:
+    needs: check
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download openidea-plugin CLI
+        run: |
+          curl -fsSL -o openidea-plugin.gz \
+            https://github.com/l0ng-ai/openidea/releases/latest/download/openidea-plugin-linux-x86_64.gz
+          gunzip -f openidea-plugin.gz
+          chmod +x openidea-plugin
+
+      - name: Pack plugin
+        env:
+          PUBLISHER_KEY: ${{ secrets.PUBLISHER_KEY }}
+        run: |
+          mkdir -p dist
+          if [ -n "$PUBLISHER_KEY" ]; then
+            printf '%s\n' "$PUBLISHER_KEY" > publisher.key
+            chmod 600 publisher.key
+            ./openidea-plugin pack . --key publisher.key --publisher nattawut
+            rm -f publisher.key
+          else
+            echo "::warning::PUBLISHER_KEY secret is not set; packing unsigned .oiplugin"
+            ./openidea-plugin pack .
+          fi
+          mv *.oiplugin dist/
+          (cd dist && sha256sum *.oiplugin > checksums.sha256)
+
+      - name: Upload GitHub Release assets
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/*.oiplugin
+            dist/checksums.sha256

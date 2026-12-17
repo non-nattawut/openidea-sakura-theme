@@ -1,0 +1,4 @@
+*.key
+*.oiplugin
+.DS_Store
+Thumbs.db

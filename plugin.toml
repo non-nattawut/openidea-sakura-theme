@@ -1,0 +1,83 @@
+id = "nattawut.sakura"
+name = "Sakura Theme"
+version = "0.1.0"
+description = "A set of 16 light and dark themes inspired by sakura trees, ported from Sakura IntelliJ Theme."
+authors = ["Nattawut Rodthong"]
+homepage = "https://github.com/non-nattawut/openidea-sakura-theme"
+license = "MIT"
+change-notes = "0.1.0 — initial port of all 16 Sakura variants (Day, Dusk, Night, Midnight)."
+engines.openidea = "^1.2"
+categories = ["themes"]
+icon = "icon.svg"
+
+# --- Sakura Day (Light) ---
+
+[[contributes.themes]]
+path = "themes/sakura-day.theme.json"
+editor-scheme = "themes/sakura-day.scheme.json"
+
+[[contributes.themes]]
+path = "themes/sakura-day-saturated.theme.json"
+editor-scheme = "themes/sakura-day-saturated.scheme.json"
+
+[[contributes.themes]]
+path = "themes/sakura-day-white.theme.json"
+editor-scheme = "themes/sakura-day-white.scheme.json"
+
+[[contributes.themes]]
+path = "themes/sakura-day-white-saturated.theme.json"
+editor-scheme = "themes/sakura-day-white-saturated.scheme.json"
+
+# --- Sakura Dusk (Dark) ---
+
+[[contributes.themes]]
+path = "themes/sakura-dusk.theme.json"
+editor-scheme = "themes/sakura-dusk.scheme.json"
+
+[[contributes.themes]]
+path = "themes/sakura-dusk-saturated.theme.json"
+editor-scheme = "themes/sakura-dusk-saturated.scheme.json"
+
+[[contributes.themes]]
+path = "themes/sakura-dusk-charcoal.theme.json"
+editor-scheme = "themes/sakura-dusk-charcoal.scheme.json"
+
+[[contributes.themes]]
+path = "themes/sakura-dusk-charcoal-saturated.theme.json"
+editor-scheme = "themes/sakura-dusk-charcoal-saturated.scheme.json"
+
+# --- Sakura Night (Dark) ---
+
+[[contributes.themes]]
+path = "themes/sakura-night.theme.json"
+editor-scheme = "themes/sakura-night.scheme.json"
+
+[[contributes.themes]]
+path = "themes/sakura-night-saturated.theme.json"
+editor-scheme = "themes/sakura-night-saturated.scheme.json"
+
+[[contributes.themes]]
+path = "themes/sakura-night-charcoal.theme.json"
+editor-scheme = "themes/sakura-night-charcoal.scheme.json"
+
+[[contributes.themes]]
+path = "themes/sakura-night-charcoal-saturated.theme.json"
+editor-scheme = "themes/sakura-night-charcoal-saturated.scheme.json"
+
+# --- Sakura Midnight (Dark) ---
+
+[[contributes.themes]]
+path = "themes/sakura-midnight.theme.json"
+editor-scheme = "themes/sakura-midnight.scheme.json"
+
+[[contributes.themes]]
+path = "themes/sakura-midnight-saturated.theme.json"
+editor-scheme = "themes/sakura-midnight-saturated.scheme.json"
+
+[[contributes.themes]]
+path = "themes/sakura-midnight-charcoal.theme.json"
+editor-scheme = "themes/sakura-midnight-charcoal.scheme.json"
+
+[[contributes.themes]]
+path = "themes/sakura-midnight-charcoal-saturated.theme.json"
+editor-scheme = "themes/sakura-midnight-charcoal-saturated.scheme.json"
