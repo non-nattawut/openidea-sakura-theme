@@ -27,16 +27,24 @@ Each variant pairs a full OpenIDEA **UI theme** with a matching **editor & termi
 
 ## 📦 Installation
 
-### Option 1: Install from Disk (`.oiplugin` or folder)
+### Option 1: OpenIDEA Marketplace *(Recommended)*
+1. Open **Settings › Plugins › Marketplace** in OpenIDEA.
+2. Search for **Sakura Theme** and click **Install**.
+3. Switch themes under **Settings › Appearance & Behavior › Theme**.
+
+### Option 2: Install from Disk (`.oiplugin` or folder)
 1. Download the latest `.oiplugin` from [Releases](https://github.com/non-nattawut/openidea-sakura-theme/releases) (or clone this repo).
 2. In OpenIDEA, open **Settings › Plugins › ⚙ › Install Plugin from Disk…** and select the downloaded `.oiplugin` file (or cloned folder).
 3. Switch themes under **Settings › Appearance & Behavior › Theme**.
 
-### Option 2: Link Locally for Development
+### Option 3: Link Locally for Development
 ```sh
 openidea-plugin link .
 ```
 Then open **Settings › Plugins › Reload Plugins** in OpenIDEA and select any **Sakura** theme.
+
+> [!TIP]
+> **Rainbow Brackets:** Enable OpenIDEA's built-in rainbow brackets under **Settings › Editor › Color Scheme › Language Defaults › Rainbow brackets** (set colors up to **5**) to use Sakura's 5 matched pastel bracket colors—no extra plugin or permissions needed.
 
 ---
 
