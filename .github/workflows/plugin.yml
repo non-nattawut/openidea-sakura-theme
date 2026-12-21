@@ -10,17 +10,27 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git clone "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
+          if [ "${GITHUB_EVENT_NAME}" = "pull_request" ]; then
+            git fetch origin "${GITHUB_REF}"
+            git checkout --detach FETCH_HEAD
+          else
+            git checkout --detach "${GITHUB_SHA}"
+          fi
 
       - name: Download openidea-plugin CLI
         run: |
-          curl -fsSL -o openidea-plugin.gz \
+          curl -fsSL -o /tmp/openidea-plugin.gz \
             https://github.com/l0ng-ai/openidea/releases/latest/download/openidea-plugin-linux-x86_64.gz
-          gunzip -f openidea-plugin.gz
-          chmod +x openidea-plugin
+          gunzip -f /tmp/openidea-plugin.gz
+          chmod +x /tmp/openidea-plugin
 
       - name: Validate plugin package
-        run: ./openidea-plugin check .
+        run: /tmp/openidea-plugin check .
 
   release:
     needs: check
@@ -29,14 +39,19 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git clone "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
+          git checkout --detach "${GITHUB_SHA}"
 
       - name: Download openidea-plugin CLI
         run: |
-          curl -fsSL -o openidea-plugin.gz \
+          curl -fsSL -o /tmp/openidea-plugin.gz \
             https://github.com/l0ng-ai/openidea/releases/latest/download/openidea-plugin-linux-x86_64.gz
-          gunzip -f openidea-plugin.gz
-          chmod +x openidea-plugin
+          gunzip -f /tmp/openidea-plugin.gz
+          chmod +x /tmp/openidea-plugin
 
       - name: Pack plugin
         env:
@@ -44,13 +59,13 @@ jobs:
         run: |
           mkdir -p dist
           if [ -n "$PUBLISHER_KEY" ]; then
-            printf '%s\n' "$PUBLISHER_KEY" > publisher.key
-            chmod 600 publisher.key
-            ./openidea-plugin pack . --key publisher.key --publisher nattawut
-            rm -f publisher.key
+            trap 'rm -f /tmp/publisher.key' EXIT
+            printf '%s\n' "$PUBLISHER_KEY" > /tmp/publisher.key
+            chmod 600 /tmp/publisher.key
+            /tmp/openidea-plugin pack . --key /tmp/publisher.key --publisher nattawut
           else
             echo "::warning::PUBLISHER_KEY secret is not set; packing unsigned .oiplugin"
-            ./openidea-plugin pack .
+            /tmp/openidea-plugin pack .
           fi
           mv *.oiplugin dist/
           (cd dist && sha256sum *.oiplugin > checksums.sha256)
